@@ -1,0 +1,5 @@
+# Province version of Doge's TUR_persia_march (its defensiveness is country-wide)
+DSE_TUR_persia_march = {
+	local_defensiveness = 0.10
+	garrison_growth = 0.10
+}

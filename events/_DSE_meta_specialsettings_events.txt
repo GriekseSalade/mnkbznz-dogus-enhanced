@@ -1,0 +1,272 @@
+# House Settings: copy of the Doge file without the five settings that are always on
+# (forts, African tech, mercenary professionalism, MP alliance, formable independence).
+# Compare with the Doge original after each Doge update.
+namespace = dse_meta_specialsettings
+country_event = {
+    id = dse_meta_specialsettings.1
+    title = dse_meta_specialsettings.1.t
+    desc = dse_meta_specialsettings.1.d
+    picture = NATIVES_eventPicture
+
+    is_triggered_only = yes
+
+    immediate = {
+        set_global_flag = pressed_specialsettings_decision_flag
+    }
+
+    option = { # 3/3/3
+        name = dse_meta_specialsettings.1.o1
+        trigger = {
+            NOT = { has_global_flag = dse_meta_specialsettings_666ruler_flag }
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_333ruler_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_333ruler_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_333ruler_flag }
+        custom_tooltip = option_specialsetting_333ruler_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.2 } }
+    }
+
+    option = { # 6/6/6
+        name = dse_meta_specialsettings.1.o2
+        trigger = {
+            NOT = { has_global_flag = dse_meta_specialsettings_333ruler_flag }
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_666ruler_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_666ruler_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_666ruler_flag }
+        custom_tooltip = option_specialsetting_666ruler_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.2 } }
+    }
+
+    option = { # "Shattered But" Ming system removal
+        name = dse_meta_specialsettings.1.o3
+        trigger = {
+            started_in = 1444.11.12
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag }
+        custom_tooltip = option_specialsetting_mingvassalsystemremoval_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.2 } }
+    }
+
+    option = { # Multi-Player Block Missions
+        name = dse_meta_specialsettings.1.o8
+        trigger = {
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_missiontreeblock_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_missiontreeblock_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_missiontreeblock_flag }
+        custom_tooltip = option_specialsetting_missiontreeblock_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.2 } }
+    }
+
+    option = { # Province Development Set to 1/1/1
+        name = dse_meta_specialsettings.1.o10
+        trigger = {
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag }
+        custom_tooltip = option_specialsetting_reducedprovincedevelopment_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.2 } }
+    }
+
+
+
+
+
+
+
+
+
+
+    option = {
+        name = dse_meta_specialsettings.1.none
+        trigger = {
+            NOT = {
+                OR = {
+                    has_global_flag = dse_meta_specialsettings_333ruler_flag
+                    has_global_flag = dse_meta_specialsettings_666ruler_flag
+                    has_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag
+                    has_global_flag = dse_meta_specialsettings_missiontreeblock_flag
+                    has_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag
+                }
+            }
+        }
+    }
+
+    option = {
+        name = dse_meta_specialsettings.1.confirm
+        custom_tooltip = DST_specialsettings_confirmation_result
+        trigger = {
+            OR = {
+                has_global_flag = dse_meta_specialsettings_333ruler_flag
+                has_global_flag = dse_meta_specialsettings_666ruler_flag
+                has_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag
+                has_global_flag = dse_meta_specialsettings_missiontreeblock_flag
+                has_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag
+            }
+        }
+        hidden_effect = {
+            specialsettings_onmonarchdeath_effects = yes
+            specialsettings_onetime_effects = yes
+        }
+    }
+}
+
+country_event = {
+    id = dse_meta_specialsettings.2
+    title = dse_meta_specialsettings.2.t
+    desc = dse_meta_specialsettings.2.d
+    picture = NATIVES_eventPicture
+
+    is_triggered_only = yes
+
+    option = { # 3/3/3
+        name = dse_meta_specialsettings.2.o1
+        trigger = {
+            NOT = { has_global_flag = dse_meta_specialsettings_666ruler_flag }
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_333ruler_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_333ruler_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_333ruler_flag }
+        custom_tooltip = option_specialsetting_333ruler_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.1 } }
+    }
+
+    option = { # 6/6/6
+        name = dse_meta_specialsettings.2.o2
+        trigger = {
+            NOT = { has_global_flag = dse_meta_specialsettings_333ruler_flag }
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_666ruler_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_666ruler_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_666ruler_flag }
+        custom_tooltip = option_specialsetting_666ruler_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.1 } }
+    }
+
+    option = { # "Shattered But" Ming system removal
+        name = dse_meta_specialsettings.2.o3
+        trigger = {
+            started_in = 1444.11.12
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag }
+        custom_tooltip = option_specialsetting_mingvassalsystemremoval_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.1 } }
+    }
+
+    option = { # Multi-Player Block Missions
+        name = dse_meta_specialsettings.2.o8
+        trigger = {
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_missiontreeblock_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_missiontreeblock_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_missiontreeblock_flag }
+        custom_tooltip = option_specialsetting_missiontreeblock_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.1 } }
+    }
+
+    option = { # Province Development Set to 1/1/1
+        name = dse_meta_specialsettings.2.o10
+        trigger = {
+        }
+        if = {
+            limit = {
+                NOT = { has_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag }
+            }
+            set_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag
+        }
+        else = { clr_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag }
+        custom_tooltip = option_specialsetting_reducedprovincedevelopment_tt
+        hidden_effect = { country_event = { id = dse_meta_specialsettings.1 } }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    option = {
+        name = dse_meta_specialsettings.2.none
+        trigger = {
+            NOT = {
+                OR = {
+                    has_global_flag = dse_meta_specialsettings_333ruler_flag
+                    has_global_flag = dse_meta_specialsettings_666ruler_flag
+                    has_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag
+                    has_global_flag = dse_meta_specialsettings_missiontreeblock_flag
+                    has_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag
+                }
+            }
+        }
+    }
+
+    option = {
+        name = dse_meta_specialsettings.2.confirm
+        custom_tooltip = DST_specialsettings_confirmation_result
+        trigger = {
+            OR = {
+                has_global_flag = dse_meta_specialsettings_333ruler_flag
+                has_global_flag = dse_meta_specialsettings_666ruler_flag
+                has_global_flag = dse_meta_specialsettings_mingvassalsystemremoval_flag
+                has_global_flag = dse_meta_specialsettings_missiontreeblock_flag
+                has_global_flag = dse_meta_specialsettings_reducedprovincedevelopment_flag
+            }
+        }
+        hidden_effect = {
+            specialsettings_onmonarchdeath_effects = yes
+            specialsettings_onetime_effects = yes
+        }
+    }
+}

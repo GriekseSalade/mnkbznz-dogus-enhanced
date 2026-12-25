@@ -1,0 +1,51 @@
+country_decisions = {
+
+	# Gives a parliament seat to every province that may have one.
+	# Same rule as the game: a core, in a state, without a seat.
+	# Always listed for a player with a parliament, and can be used again whenever a new province qualifies.
+	dse_house_fill_parliament = {
+		major = no
+
+		potential = {
+			ai = no
+			has_parliament = yes
+		}
+
+		provinces_to_highlight = {
+			owned_by = ROOT
+			is_state = yes
+			is_core = ROOT
+			has_seat_in_parliament = no
+		}
+
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = dse_house_fill_parliament_allow_tt
+				ai = no
+				any_owned_province = {
+					is_state = yes
+					is_core = ROOT
+					has_seat_in_parliament = no
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = dse_house_fill_parliament_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						is_state = yes
+						is_core = ROOT
+						has_seat_in_parliament = no
+					}
+					set_seat_in_parliament = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

@@ -1,0 +1,74 @@
+# House Settings for Doge Shattered Europa
+
+# Country scope. on_startup runs it for every country and again on load; the flag makes the work happen once.
+house_settings_always_on_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = house_settings_applied_flag } }
+		set_global_flag = house_settings_applied_flag
+
+		# Always on
+		set_global_flag = dse_meta_specialsettings_fortssiege_flag
+		set_global_flag = dse_meta_specialsettings_africantech_flag
+		set_global_flag = dse_meta_specialsettings_noprofcost_flag
+		set_global_flag = dse_meta_specialsettings_playeralliance_flag
+		set_global_flag = dse_meta_specialsettings_ignoresubject_flag
+
+		# Hide the Fantasy Content and Subject Colour decisions (Doge hides them once used)
+		set_global_flag = pressed_fantasy_option_decision_flag
+		set_global_flag = dse_meta_colour_decision_flag
+
+		house_settings_african_tech_effect = yes
+		house_settings_subject_colour_effect = yes
+	}
+}
+
+# Same as the Doge setting, only at the start of a game
+house_settings_african_tech_effect = {
+	if = {
+		limit = { NOT = { is_year = 1445 } }
+		every_country = {
+			limit = {
+				OR = {
+					technology_group = central_african
+					technology_group = sub_saharan
+				}
+				adm_tech = 2
+				dip_tech = 2
+				mil_tech = 2
+				NOT = { adm_tech = 3 }
+				NOT = { dip_tech = 3 }
+				NOT = { mil_tech = 3 }
+			}
+			add_adm_tech = 1
+			add_dip_tech = 1
+			add_mil_tech = 1
+		}
+	}
+}
+
+# Same as option 2 of dse_meta_events.2: every subject except tributaries
+house_settings_subject_colour_effect = {
+	clr_global_flag = dse_colour_all_subjects_flag
+	clr_global_flag = dse_colour_none_subjects_flag
+	set_global_flag = dse_colour_all_except_tributary_subjects_flag
+	every_country = {
+		limit = {
+			OR = {
+				is_subject = yes
+				has_country_flag = has_overriden_color_flag
+			}
+		}
+		clr_country_flag = has_overriden_color_flag
+		restore_country_color = yes
+	}
+	every_country = {
+		limit = {
+			is_subject = yes
+			NOT = { is_subject_of_type = tributary_state }
+		}
+		set_country_flag = has_overriden_color_flag
+		change_country_color = {
+			country = overlord
+		}
+	}
+}

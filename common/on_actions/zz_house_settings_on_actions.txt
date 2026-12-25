@@ -1,0 +1,4 @@
+# Added to the on_startup blocks of vanilla and Doge
+on_startup = {
+	house_settings_always_on_effect = yes
+}

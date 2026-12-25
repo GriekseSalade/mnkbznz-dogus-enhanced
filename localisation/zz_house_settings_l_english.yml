@@ -1,0 +1,7 @@
+﻿l_english:
+ DSE_TUR_persia_march: "Persian March"
+ desc_DSE_TUR_persia_march: "These forts should keep the Persians away!"
+ dse_house_fill_parliament_title: "Grant All Parliament Seats"
+ dse_house_fill_parliament_desc: "Give a seat in Parliament to every province that can have one, instead of adding them one at a time. Can be used again whenever new provinces qualify."
+ dse_house_fill_parliament_tt: "Every core province in a state that has no seat in Parliament §Ygains a seat§!.\n\n§RMost governments cannot take seats away again, and with more seats you need more votes to win a debate.§!"
+ dse_house_fill_parliament_allow_tt: "We own at least one §Ycore province in a state§! without a seat in Parliament. Territories and provinces that are not cored yet do not count."
