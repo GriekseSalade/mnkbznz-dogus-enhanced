@@ -2,7 +2,7 @@
 
 An add-on for the Europa Universalis IV mod [1.37 Doge Shattered Europa](https://steamcommunity.com/sharedfiles/filedetails/?id=2152606065). It keeps a fixed set of host settings always on, makes AI countries more varied, and fixes bugs in missions, events and government reforms.
 
-**Current version:** 1.6, for EU4 1.37
+**Current version:** 1.7, for EU4 1.37
 
 **Requires:** 1.37 Doge Shattered Europa
 
@@ -28,6 +28,18 @@ These options are removed from the host's menus. The Fantasy Content option is h
 - Can be used again whenever new provinces qualify.
 - Available to players only, in countries with a parliament.
 - Most governments can't take seats away again, and more seats mean you need more votes to win a debate.
+
+### New decisions: state edicts
+
+Each decision changes all of your states with one click:
+
+- **Manpower Edict:** turns on Increased Enlistment, at the highest tier each state's government buildings allow.
+- **Prosperity Edict:** turns on Encourage Development, also at the highest tier allowed.
+- **Remove all Edicts:** clears every edict. A placeholder stays visible until the next monthly update.
+
+### New decision: Remaining Critical Events
+
+Shows with green ticks which of these one-time events your country can still get: Radical Reforms, Military Reforms, Inspirational Leader and Grand Captain. The description lists what each one needs.
 
 ### AI
 

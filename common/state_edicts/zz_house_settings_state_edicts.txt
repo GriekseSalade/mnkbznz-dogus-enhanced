@@ -1,0 +1,20 @@
+# Placeholder for the decision "Remove all Edicts".
+# It is never allowed, so it is not offered to anyone and the game clears it at the next monthly update.
+dse_house_no_edict = {
+	potential = {
+		always = no
+	}
+
+	allow = {
+		always = no
+	}
+
+	modifier = {
+	}
+
+	color = { 128 128 128 }
+
+	ai_will_do = {
+		factor = 0
+	}
+}

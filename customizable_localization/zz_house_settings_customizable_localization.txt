@@ -1,0 +1,162 @@
+# Text for the decision "Remaining Critical Events". The conditions repeat those of the events:
+# mercantilism_events.6, 4011, 4116 and 4114. An event that already happened matches no text.
+
+defined_text = {
+	name = GetDseHouseRadicalReforms
+	random = no
+
+	text = {
+		localisation_key = dse_house_radical_ready
+		trigger = {
+			NOT = { has_country_flag = radical_mercantilist_reforms }
+			advisor = trader
+			advisor = master_of_mint
+			NOT = { mercantilism = 100 }
+		}
+	}
+	text = {
+		localisation_key = dse_house_radical_waiting
+		trigger = {
+			NOT = { has_country_flag = radical_mercantilist_reforms }
+			NOT = {
+				AND = {
+					advisor = trader
+					advisor = master_of_mint
+					NOT = { mercantilism = 100 }
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = dse_house_event_done
+		trigger = {
+			has_country_flag = radical_mercantilist_reforms
+		}
+	}
+}
+
+defined_text = {
+	name = GetDseHouseMilitaryReforms
+	random = no
+
+	text = {
+		localisation_key = dse_house_military_ready
+		trigger = {
+			NOT = { has_country_flag = military_reform }
+			is_year = 1500
+			mil = 5
+			dip = 5
+			NOT = { has_country_modifier = army_reform }
+			NOT = { has_country_modifier = naval_reform }
+		}
+	}
+	text = {
+		localisation_key = dse_house_military_waiting
+		trigger = {
+			NOT = { has_country_flag = military_reform }
+			NOT = {
+				AND = {
+					is_year = 1500
+					mil = 5
+					dip = 5
+					NOT = { has_country_modifier = army_reform }
+					NOT = { has_country_modifier = naval_reform }
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = dse_house_event_done
+		trigger = {
+			has_country_flag = military_reform
+		}
+	}
+}
+
+defined_text = {
+	name = GetDseHouseInspirationalLeader
+	random = no
+
+	text = {
+		localisation_key = dse_house_leader_ready
+		trigger = {
+			NOT = { has_country_flag = commandant }
+			commandant = 3
+		}
+	}
+	text = {
+		localisation_key = dse_house_leader_waiting
+		trigger = {
+			NOT = { has_country_flag = commandant }
+			NOT = {
+				AND = {
+					commandant = 3
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = dse_house_event_done
+		trigger = {
+			has_country_flag = commandant
+		}
+	}
+}
+
+defined_text = {
+	name = GetDseHouseGrandCaptain
+	random = no
+
+	text = {
+		localisation_key = dse_house_captain_ready
+		trigger = {
+			NOT = { has_country_flag = grand_captain }
+			grand_captain = 3
+		}
+	}
+	text = {
+		localisation_key = dse_house_captain_waiting
+		trigger = {
+			NOT = { has_country_flag = grand_captain }
+			NOT = {
+				AND = {
+					grand_captain = 3
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = dse_house_event_done
+		trigger = {
+			has_country_flag = grand_captain
+		}
+	}
+}
+
+defined_text = {
+	name = GetDseHouseNoEvents
+	random = no
+
+	text = {
+		localisation_key = dse_house_events_none
+		trigger = {
+			has_country_flag = radical_mercantilist_reforms
+			has_country_flag = military_reform
+			has_country_flag = commandant
+			has_country_flag = grand_captain
+		}
+	}
+	text = {
+		localisation_key = dse_house_event_done
+		trigger = {
+			NOT = {
+				AND = {
+					has_country_flag = radical_mercantilist_reforms
+					has_country_flag = military_reform
+					has_country_flag = commandant
+					has_country_flag = grand_captain
+				}
+			}
+		}
+	}
+}

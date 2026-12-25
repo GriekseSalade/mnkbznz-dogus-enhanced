@@ -48,4 +48,188 @@ country_decisions = {
 			factor = 0
 		}
 	}
+
+	# State edicts. Each state gets the edict tier that matches its government buildings,
+	# with the same conditions as Doge's common/state_edicts: the game drops an edict whose conditions fail.
+	dse_house_manpower_edict = {
+		color = { 180 0 0 }
+		major = no
+
+		potential = {
+			ai = no
+		}
+
+		allow = {
+			any_owned_province = { is_state = yes }
+		}
+
+		effect = {
+			custom_tooltip = dse_house_manpower_edict_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { is_state = yes }
+					if = {
+						limit = { all_province_in_state = { has_building = government_lvl_4 } }
+						set_state_edict = edict_promote_military_recruitment_4
+					}
+					else_if = {
+						limit = {
+							all_province_in_state = {
+								OR = {
+									has_building = government_lvl_3
+									has_building = government_lvl_4
+								}
+							}
+						}
+						set_state_edict = edict_promote_military_recruitment_3
+					}
+					else_if = {
+						limit = {
+							all_province_in_state = {
+								OR = {
+									has_building = town_hall
+									has_building = government_lvl_3
+									has_building = government_lvl_4
+								}
+							}
+						}
+						set_state_edict = edict_promote_military_recruitment_2
+					}
+					else = {
+						set_state_edict = edict_promote_military_recruitment
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	dse_house_prosperity_edict = {
+		color = { 180 0 0 }
+		major = no
+
+		potential = {
+			ai = no
+		}
+
+		allow = {
+			any_owned_province = { is_state = yes }
+		}
+
+		effect = {
+			custom_tooltip = dse_house_prosperity_edict_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { is_state = yes }
+					if = {
+						limit = { all_province_in_state = { has_building = government_lvl_4 } }
+						set_state_edict = edict_encourage_development_4
+					}
+					else_if = {
+						limit = {
+							all_province_in_state = {
+								OR = {
+									has_building = government_lvl_3
+									has_building = government_lvl_4
+								}
+							}
+						}
+						set_state_edict = edict_encourage_development_3
+					}
+					else_if = {
+						limit = {
+							all_province_in_state = {
+								OR = {
+									has_building = town_hall
+									has_building = government_lvl_3
+									has_building = government_lvl_4
+								}
+							}
+						}
+						set_state_edict = edict_encourage_development_2
+					}
+					else = {
+						set_state_edict = edict_encourage_development
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# set_state_edict cannot clear an edict. The placeholder edict is never allowed,
+	# so the game removes it by itself at the next monthly update of the state.
+	dse_house_remove_edicts = {
+		color = { 180 0 0 }
+		major = no
+
+		potential = {
+			ai = no
+		}
+
+		allow = {
+			any_owned_province = { is_state = yes }
+		}
+
+		effect = {
+			custom_tooltip = dse_house_remove_edicts_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { is_state = yes }
+					set_state_edict = dse_house_no_edict
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# Information only, so it can never be clicked. A green tick means the event can still happen.
+	# The flags are set by mercantilism_events.6, 4011, 4116 and 4114.
+	dse_house_critical_events = {
+		color = { 180 0 0 }
+		major = no
+
+		potential = {
+			ai = no
+		}
+
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = dse_house_radical_tick
+				NOT = { has_country_flag = radical_mercantilist_reforms }
+			}
+			custom_trigger_tooltip = {
+				tooltip = dse_house_military_tick
+				NOT = { has_country_flag = military_reform }
+			}
+			custom_trigger_tooltip = {
+				tooltip = dse_house_leader_tick
+				NOT = { has_country_flag = commandant }
+			}
+			custom_trigger_tooltip = {
+				tooltip = dse_house_captain_tick
+				NOT = { has_country_flag = grand_captain }
+			}
+			custom_trigger_tooltip = {
+				tooltip = dse_house_info_only
+				always = no
+			}
+		}
+
+		effect = {
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
 }
