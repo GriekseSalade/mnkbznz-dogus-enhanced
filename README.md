@@ -2,7 +2,7 @@
 
 An add-on for the Europa Universalis IV mod [1.37 Doge Shattered Europa](https://steamcommunity.com/sharedfiles/filedetails/?id=2152606065). It keeps a fixed set of host settings always on, makes AI countries more varied, and fixes bugs in missions, events and government reforms.
 
-**Current version:** 1.7, for EU4 1.37
+**Current version:** 1.8, for EU4 1.37
 
 **Requires:** 1.37 Doge Shattered Europa
 
@@ -31,11 +31,12 @@ These options are removed from the host's menus. The Fantasy Content option is h
 
 ### New decisions: state edicts
 
-Each decision changes all of your states with one click:
+Each decision changes all of your states that can change their edict, with one click:
 
 - **Manpower Edict:** turns on Increased Enlistment, at the highest tier each state's government buildings allow.
-- **Prosperity Edict:** turns on Encourage Development, also at the highest tier allowed.
-- **Remove all Edicts:** clears every edict. A placeholder stays visible until the next monthly update.
+- **Remove all Edicts:** sets every state to "No Current Edict". You can pick a new edict after the next monthly update.
+
+Both decisions follow the normal rule that an edict is locked for 6 months after it is enacted. States that are still locked are skipped, and a decision is greyed out when there is nothing it can change.
 
 ### New decision: Remaining Critical Events
 
@@ -87,7 +88,7 @@ Everyone in the game needs the same version of this add-on and of Doge Shattered
 
 ## Compatibility
 
-The add-on includes changed copies of 18 Doge files (events, missions and military ideas). It may conflict with other mods that change the same files, and it may need an update when Doge is updated.
+The add-on includes changed copies of 37 Doge files (events, missions, military ideas and state edicts) and 3 base game edict files. It may conflict with other mods that change the same files, and it may need an update when Doge is updated.
 
 ## Credits
 

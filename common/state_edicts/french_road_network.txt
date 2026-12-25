@@ -1,0 +1,23 @@
+french_infrastructure_network = {
+	potential = {
+		custom_trigger_tooltip = {
+			tooltip = unlocked_if_tt
+			has_country_flag = fra_enable_infrastructure_network_flag
+		}
+	}
+	
+	allow = { }
+	
+	modifier = {
+		local_friendly_movement_speed = 0.25
+	}
+	
+	color = { 51 93 159 }
+	
+	
+	on_state_edict_enacted = { hidden_effect = { dse_house_edict_enacted_effect = yes } } # House Settings: starts the lock timer
+	ai_will_do = {
+		factor = 0
+	}
+	
+}

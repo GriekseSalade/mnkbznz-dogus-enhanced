@@ -72,3 +72,15 @@ house_settings_subject_colour_effect = {
 		}
 	}
 }
+
+# Province scope, called by on_state_edict_enacted in every file in common/state_edicts.
+# Notes the date for players, so the edict decisions can respect the minimum duration.
+dse_house_edict_enacted_effect = {
+	if = {
+		limit = { owner = { ai = no } }
+		every_province_in_state = {
+			clr_province_flag = dse_house_edict_enacted
+			set_province_flag = dse_house_edict_enacted
+		}
+	}
+}

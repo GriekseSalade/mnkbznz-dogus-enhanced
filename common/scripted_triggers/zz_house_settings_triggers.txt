@@ -1,0 +1,77 @@
+# Province scope: the state has the manpower edict, at any tier
+dse_house_has_manpower_edict = {
+	OR = {
+		has_state_edict = edict_promote_military_recruitment
+		has_state_edict = edict_promote_military_recruitment_2
+		has_state_edict = edict_promote_military_recruitment_3
+		has_state_edict = edict_promote_military_recruitment_4
+	}
+}
+
+# Province scope: the state has any edict. Lists every edict in the base game and Doge;
+# add new ones after a Doge update. The placeholder dse_house_no_edict is left out on purpose.
+dse_house_has_any_edict = {
+	OR = {
+		has_state_edict = chinese_industrialization
+		has_state_edict = edict_advancement_effort
+		has_state_edict = edict_advancement_effort_2
+		has_state_edict = edict_advancement_effort_3
+		has_state_edict = edict_advancement_effort_4
+		has_state_edict = edict_centralization_effort
+		has_state_edict = edict_defensive_edict
+		has_state_edict = edict_defensive_edict_2
+		has_state_edict = edict_defensive_edict_3
+		has_state_edict = edict_defensive_edict_4
+		has_state_edict = edict_encourage_development
+		has_state_edict = edict_encourage_development_2
+		has_state_edict = edict_encourage_development_3
+		has_state_edict = edict_encourage_development_4
+		has_state_edict = edict_idea_variation_1_1
+		has_state_edict = edict_idea_variation_1_2
+		has_state_edict = edict_idea_variation_1_3
+		has_state_edict = edict_idea_variation_1_4
+		has_state_edict = edict_of_governance
+		has_state_edict = edict_population_census
+		has_state_edict = edict_promote_military_recruitment
+		has_state_edict = edict_promote_military_recruitment_2
+		has_state_edict = edict_promote_military_recruitment_3
+		has_state_edict = edict_promote_military_recruitment_4
+		has_state_edict = edict_protect_trade
+		has_state_edict = edict_protect_trade_2
+		has_state_edict = edict_protect_trade_3
+		has_state_edict = edict_protect_trade_4
+		has_state_edict = edict_religion_enforced
+		has_state_edict = edict_religious_unity
+		has_state_edict = edict_religious_unity_2
+		has_state_edict = edict_religious_unity_3
+		has_state_edict = edict_religious_unity_4
+		has_state_edict = feudal_taxes_state_edict
+		has_state_edict = french_infrastructure_network
+		has_state_edict = me_mainland_prosperity_edict
+		has_state_edict = protect_trade_empowered
+		has_state_edict = rce_religion_mechanic_nestorian_patriarchy_state_edict_silk_road_missionaries
+		has_state_edict = rce_religion_mechanic_nestorian_patriarchy_state_edict_silk_road_missionaries_upgraded
+		has_state_edict = religious_tolerance_state_edict
+		has_state_edict = state_integration_state_edict
+		has_state_edict = unique_enlightenment_state_edict
+		has_state_edict = unique_revolution_state_edict
+		has_state_edict = urbanization_state_edict
+	}
+}
+
+# Province scope, ROOT is the country: the edict of this state may not be changed yet.
+# Either it was enacted less than 6 months ago (EDICTS_DURATION_MONTHS in Doge, 184 days at most),
+# or "Remove all Edicts" was used and the monthly update has not cleared the state yet.
+dse_house_edict_locked = {
+	OR = {
+		has_state_edict = dse_house_no_edict
+		AND = {
+			dse_house_has_any_edict = yes
+			any_province_in_state = {
+				owned_by = ROOT
+				has_province_flag = dse_house_edict_enacted
+				NOT = { had_province_flag = { flag = dse_house_edict_enacted days = 184 } }
+			}
+		}
+	}
+}

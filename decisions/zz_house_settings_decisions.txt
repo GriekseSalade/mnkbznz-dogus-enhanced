@@ -60,14 +60,25 @@ country_decisions = {
 		}
 
 		allow = {
-			any_owned_province = { is_state = yes }
+			custom_trigger_tooltip = {
+				tooltip = dse_house_manpower_edict_allow_tt
+				any_owned_province = {
+					is_state = yes
+					NOT = { dse_house_has_manpower_edict = yes }
+					NOT = { dse_house_edict_locked = yes }
+				}
+			}
 		}
 
 		effect = {
 			custom_tooltip = dse_house_manpower_edict_tt
 			hidden_effect = {
 				every_owned_province = {
-					limit = { is_state = yes }
+					limit = {
+						is_state = yes
+						NOT = { dse_house_has_manpower_edict = yes }
+						NOT = { dse_house_edict_locked = yes }
+					}
 					if = {
 						limit = { all_province_in_state = { has_building = government_lvl_4 } }
 						set_state_edict = edict_promote_military_recruitment_4
@@ -107,64 +118,8 @@ country_decisions = {
 		}
 	}
 
-	dse_house_prosperity_edict = {
-		color = { 180 0 0 }
-		major = no
-
-		potential = {
-			ai = no
-		}
-
-		allow = {
-			any_owned_province = { is_state = yes }
-		}
-
-		effect = {
-			custom_tooltip = dse_house_prosperity_edict_tt
-			hidden_effect = {
-				every_owned_province = {
-					limit = { is_state = yes }
-					if = {
-						limit = { all_province_in_state = { has_building = government_lvl_4 } }
-						set_state_edict = edict_encourage_development_4
-					}
-					else_if = {
-						limit = {
-							all_province_in_state = {
-								OR = {
-									has_building = government_lvl_3
-									has_building = government_lvl_4
-								}
-							}
-						}
-						set_state_edict = edict_encourage_development_3
-					}
-					else_if = {
-						limit = {
-							all_province_in_state = {
-								OR = {
-									has_building = town_hall
-									has_building = government_lvl_3
-									has_building = government_lvl_4
-								}
-							}
-						}
-						set_state_edict = edict_encourage_development_2
-					}
-					else = {
-						set_state_edict = edict_encourage_development
-					}
-				}
-			}
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
-
 	# set_state_edict cannot clear an edict. The placeholder edict is never allowed,
-	# so the game removes it by itself at the next monthly update of the state.
+	# so the game removes it by itself at the next monthly update. Until then it reads "No Current Edict".
 	dse_house_remove_edicts = {
 		color = { 180 0 0 }
 		major = no
@@ -174,14 +129,25 @@ country_decisions = {
 		}
 
 		allow = {
-			any_owned_province = { is_state = yes }
+			custom_trigger_tooltip = {
+				tooltip = dse_house_remove_edicts_allow_tt
+				any_owned_province = {
+					is_state = yes
+					dse_house_has_any_edict = yes
+					NOT = { dse_house_edict_locked = yes }
+				}
+			}
 		}
 
 		effect = {
 			custom_tooltip = dse_house_remove_edicts_tt
 			hidden_effect = {
 				every_owned_province = {
-					limit = { is_state = yes }
+					limit = {
+						is_state = yes
+						dse_house_has_any_edict = yes
+						NOT = { dse_house_edict_locked = yes }
+					}
 					set_state_edict = dse_house_no_edict
 				}
 			}

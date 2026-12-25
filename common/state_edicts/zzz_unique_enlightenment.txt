@@ -1,0 +1,22 @@
+unique_enlightenment_state_edict = {
+	potential = {
+		current_age = age_of_enlightenment
+		has_government_attribute = unlock_special_state_edicts
+	}
+	
+	allow = {
+		has_government_attribute = unlock_special_state_edicts
+		current_age = age_of_enlightenment
+	}
+	
+	modifier = {
+		local_development_cost = -0.05
+	}
+	
+	color = { 255 255 128 }
+	
+	on_state_edict_enacted = { hidden_effect = { dse_house_edict_enacted_effect = yes } } # House Settings: starts the lock timer
+	ai_will_do = {
+		factor = 50
+	}
+}
