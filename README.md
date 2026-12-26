@@ -2,7 +2,7 @@
 
 An add-on for the Europa Universalis IV mod [1.37 Doge Shattered Europa](https://steamcommunity.com/sharedfiles/filedetails/?id=2152606065). It keeps a fixed set of host settings always on, makes AI countries more varied, and fixes bugs in missions, events and government reforms.
 
-**Current version:** 1.8, for EU4 1.37
+**Current version:** 1.9, for EU4 1.37
 
 **Requires:** 1.37 Doge Shattered Europa
 
@@ -41,6 +41,15 @@ Both decisions follow the normal rule that an edict is locked for 6 months after
 ### New decision: Remaining Critical Events
 
 Shows with green ticks which of these one-time events your country can still get: Radical Reforms, Military Reforms, Inspirational Leader and Grand Captain. The description lists what each one needs.
+
+### Map
+
+Four new straits. Armies can walk across them unless an enemy fleet blocks the crossing:
+
+- Kent – Calais
+- Kalmar – Gotland
+- Syracuse – Malta
+- Cumbria – Isle of Man
 
 ### AI
 
@@ -88,7 +97,7 @@ Everyone in the game needs the same version of this add-on and of Doge Shattered
 
 ## Compatibility
 
-The add-on includes changed copies of 37 Doge files (events, missions, military ideas and state edicts) and 3 base game edict files. It may conflict with other mods that change the same files, and it may need an update when Doge is updated.
+The add-on includes changed copies of 38 Doge files (events, missions, military ideas, state edicts and the strait list) and 3 base game edict files. It may conflict with other mods that change the same files, and it may need an update when Doge is updated.
 
 ## Credits
 
