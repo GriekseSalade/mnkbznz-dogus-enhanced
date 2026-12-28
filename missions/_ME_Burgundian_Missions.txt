@@ -1497,13 +1497,17 @@ ME_bur_3 = {
 					}
 					custom_tooltip = ME_BUR_CRUSADE_TOOLTIP
 				"
-				second_custom_tooltip = ME_BUR_IF_OSM_EXISTS
-				second_limit = "
+			}
+			# Osman has its own block: as second option (else_if) its CB type stayed empty and the game crashed
+			custom_tooltip = mission_alternatively_tt
+			complex_dynamic_effect = {
+				first_custom_tooltip = ME_BUR_IF_OSM_EXISTS
+				first_limit = "
 					NOT = { exists = TUR }
 					exists = OSM
 					OSM = { NOT = { religion_group = christian } }
 				"
-				second_effect = "
+				first_effect = "
 					add_casus_belli = {
 						target = OSM
 						type = cb_crusade_against_ottomans

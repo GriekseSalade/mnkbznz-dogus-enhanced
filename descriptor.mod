@@ -1,5 +1,5 @@
 name="MnkBznz Dogus Enhanced"
-version="1.9"
+version="1.10"
 tags={
 	"Gameplay"
 }

@@ -2,9 +2,13 @@
 
 An add-on for the Europa Universalis IV mod [1.37 Doge Shattered Europa](https://steamcommunity.com/sharedfiles/filedetails/?id=2152606065). It keeps a fixed set of host settings always on, makes AI countries more varied, and fixes bugs in missions, events and government reforms.
 
-**Current version:** 1.9, for EU4 1.37
+**Current version:** 1.10, for EU4 1.37
 
 **Requires:** 1.37 Doge Shattered Europa
+
+## What's new in 1.10
+
+- **Crash fix:** the game no longer crashes on Burgundy's Feast of the Pheasant mission when Osman exists and the Ottomans don't. This could happen in shattered starts when hovering over or completing the mission.
 
 ## Changes
 
